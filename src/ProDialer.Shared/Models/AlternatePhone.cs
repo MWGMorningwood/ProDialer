@@ -48,7 +48,7 @@ public class AlternatePhone
     /// <summary>
     /// Number of times this phone has been called
     /// </summary>
-    public int CallAttempts { get; set; } = 0;
+    public int CallAttempts { get; set; }
     
     /// <summary>
     /// Date of last call attempt
@@ -64,7 +64,7 @@ public class AlternatePhone
     /// <summary>
     /// Whether this number has been validated
     /// </summary>
-    public bool IsValidated { get; set; } = false;
+    public bool IsValidated { get; set; }
     
     /// <summary>
     /// Validation result: VALID, INVALID, UNKNOWN

@@ -32,7 +32,7 @@ public class DispositionCategory
     /// <summary>
     /// Display order
     /// </summary>
-    public int DisplayOrder { get; set; } = 0;
+    public int DisplayOrder { get; set; }
     
     /// <summary>
     /// Whether this category is active
@@ -75,17 +75,17 @@ public class DispositionCode
     /// <summary>
     /// Whether this is a contact (successful connection)
     /// </summary>
-    public bool IsContact { get; set; } = false;
+    public bool IsContact { get; set; }
     
     /// <summary>
     /// Whether this is a sale/conversion
     /// </summary>
-    public bool IsSale { get; set; } = false;
+    public bool IsSale { get; set; }
     
     /// <summary>
     /// Whether lead should be recycled with this disposition
     /// </summary>
-    public bool ShouldRecycle { get; set; } = false;
+    public bool ShouldRecycle { get; set; }
     
     /// <summary>
     /// Hours to wait before recycling (if ShouldRecycle = true)
@@ -95,7 +95,7 @@ public class DispositionCode
     /// <summary>
     /// Whether to schedule a callback
     /// </summary>
-    public bool RequiresCallback { get; set; } = false;
+    public bool RequiresCallback { get; set; }
     
     /// <summary>
     /// Required form fields (JSON array): ["notes", "callback_date", "amount"]
@@ -116,7 +116,7 @@ public class DispositionCode
     /// <summary>
     /// Display order within category
     /// </summary>
-    public int DisplayOrder { get; set; } = 0;
+    public int DisplayOrder { get; set; }
     
     /// <summary>
     /// Whether this disposition is active
@@ -126,7 +126,7 @@ public class DispositionCode
     /// <summary>
     /// Usage statistics
     /// </summary>
-    public int UsageCount { get; set; } = 0;
+    public int UsageCount { get; set; }
     
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }

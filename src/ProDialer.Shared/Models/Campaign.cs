@@ -114,12 +114,12 @@ public class Campaign
     /// <summary>
     /// Allow inbound calls to this campaign
     /// </summary>
-    public bool AllowInbound { get; set; } = false;
+    public bool AllowInbound { get; set; }
     
     /// <summary>
     /// Force hopper reset on campaign activation
     /// </summary>
-    public bool ForceResetHopper { get; set; } = false;
+    public bool ForceResetHopper { get; set; }
     
     /// <summary>
     /// Check for duplicates when adding leads to hopper
@@ -211,7 +211,7 @@ public class Campaign
     /// <summary>
     /// Whether to randomize lead order within the strategy
     /// </summary>
-    public bool RandomizeLeadOrder { get; set; } = false;
+    public bool RandomizeLeadOrder { get; set; }
     
     /// <summary>
     /// Secondary ordering method for lead selection
@@ -336,14 +336,13 @@ public class Campaign
     /// <summary>
     /// Lead filter ID for filtering leads
     /// </summary>
-    [StringLength(50)]
-    public string? LeadFilterId { get; set; }
+    public int? LeadFilterId { get; set; }
     
     /// <summary>
     /// Drop call timer for compliance (seconds)
     /// </summary>
     [Range(0, 120)]
-    public int DropCallTimer { get; set; } = 0;
+    public int DropCallTimer { get; set; }
     
     /// <summary>
     /// Safe harbor message for dropped calls
@@ -360,7 +359,7 @@ public class Campaign
     /// <summary>
     /// Whether the campaign is currently active
     /// </summary>  
-    public bool IsActive { get; set; } = false;
+    public bool IsActive { get; set; }
     
     /// <summary>
     /// Priority level for this campaign (higher number = higher priority)
@@ -377,7 +376,7 @@ public class Campaign
     /// <summary>
     /// Whether to enable call recording
     /// </summary>
-    public bool EnableCallRecording { get; set; } = false;
+    public bool EnableCallRecording { get; set; }
     
     /// <summary>
     /// Custom fields for campaign-specific data (JSON format)
@@ -392,7 +391,7 @@ public class Campaign
     /// <summary>
     /// Auto-recycling enabled flag
     /// </summary>
-    public bool EnableAutoRecycling { get; set; } = false;
+    public bool EnableAutoRecycling { get; set; }
     
     /// <summary>
     /// Maximum times a lead can be recycled
@@ -408,12 +407,12 @@ public class Campaign
     /// <summary>
     /// Total leads dialed today
     /// </summary>
-    public int TotalDialedToday { get; set; } = 0;
+    public int TotalDialedToday { get; set; }
     
     /// <summary>
     /// Total contacts made today
     /// </summary>
-    public int TotalContactsToday { get; set; } = 0;
+    public int TotalContactsToday { get; set; }
     
     /// <summary>
     /// Current drop rate percentage
@@ -432,4 +431,5 @@ public class Campaign
     // Navigation properties
     public virtual ICollection<CampaignList> CampaignLists { get; set; } = new List<CampaignList>();
     public virtual ICollection<CallLog> CallLogs { get; set; } = new List<CallLog>();
+    public virtual LeadFilter? LeadFilter { get; set; }
 }

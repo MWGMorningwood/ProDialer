@@ -1,11 +1,11 @@
+using System.Text.RegularExpressions;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using Microsoft.Extensions.Logging;
-using ProDialer.Functions.Services;
-using ProDialer.Functions.Data;
-using ProDialer.Shared.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using ProDialer.Functions.Data;
+using ProDialer.Functions.Services;
+using ProDialer.Shared.Models;
 
 namespace ProDialer.Functions.Functions;
 
@@ -14,27 +14,18 @@ namespace ProDialer.Functions.Functions;
 /// Handles scheduled tasks, campaign processing, and maintenance operations
 /// Following Azure best practices with minimal service layer and direct business logic
 /// </summary>
-public class BackgroundProcessingFunctions
+public class BackgroundProcessingFunctions(
+    ILogger<BackgroundProcessingFunctions> logger,
+    ProDialerDbContext context,
+    TableStorageService tableStorageService,
+    CommunicationService communicationService,
+    LeadFilteringService leadFilteringService)
 {
-    private readonly ILogger<BackgroundProcessingFunctions> _logger;
-    private readonly ProDialerDbContext _context;
-    private readonly TableStorageService _tableStorageService;
-    private readonly CommunicationService _communicationService;
-    private readonly LeadFilteringService _leadFilteringService;
-
-    public BackgroundProcessingFunctions(
-        ILogger<BackgroundProcessingFunctions> logger,
-        ProDialerDbContext context,
-        TableStorageService tableStorageService,
-        CommunicationService communicationService,
-        LeadFilteringService leadFilteringService)
-    {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _context = context ?? throw new ArgumentNullException(nameof(context));
-        _tableStorageService = tableStorageService ?? throw new ArgumentNullException(nameof(tableStorageService));
-        _communicationService = communicationService ?? throw new ArgumentNullException(nameof(communicationService));
-        _leadFilteringService = leadFilteringService ?? throw new ArgumentNullException(nameof(leadFilteringService));
-    }
+    private readonly ILogger<BackgroundProcessingFunctions> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ProDialerDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
+    private readonly TableStorageService _tableStorageService = tableStorageService ?? throw new ArgumentNullException(nameof(tableStorageService));
+    private readonly CommunicationService _communicationService = communicationService ?? throw new ArgumentNullException(nameof(communicationService));
+    private readonly LeadFilteringService _leadFilteringService = leadFilteringService ?? throw new ArgumentNullException(nameof(leadFilteringService));
 
     /// <summary>
     /// Processes active campaigns for outbound dialing
@@ -843,7 +834,7 @@ public class BackgroundProcessingFunctions
             return false;
 
         // Clean phone number for comparison
-        var cleanPhone = System.Text.RegularExpressions.Regex.Replace(phoneNumber, @"[^\d]", "");
+        var cleanPhone = Regex.Replace(phoneNumber, @"[^\d]", "");
 
         return await _context.DncNumbers
             .AnyAsync(d => d.PhoneNumber == cleanPhone && 
@@ -937,10 +928,8 @@ public class BackgroundProcessingFunctions
             {
                 return currentTime >= startTime && currentTime <= endTime;
             }
-            else
-            {
-                return currentTime >= startTime || currentTime <= endTime;
-            }
+
+            return currentTime >= startTime || currentTime <= endTime;
         }
 
         // Default to allowing calls during business hours if not configured

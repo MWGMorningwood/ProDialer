@@ -120,12 +120,12 @@ public class Lead
     /// Rank for priority ordering (higher = more important)
     /// </summary>
     [Range(0, 99999)]
-    public int Rank { get; set; } = 0;
+    public int Rank { get; set; }
     
     /// <summary>
     /// Lead called count (number of times attempted)
     /// </summary>
-    public int CalledCount { get; set; } = 0;
+    public int CalledCount { get; set; }
     
     /// <summary>
     /// Lead quality score (calculated or assigned)
@@ -142,7 +142,7 @@ public class Lead
     /// <summary>
     /// Lead recycling count (how many times recycled)
     /// </summary>
-    public int RecycleCount { get; set; } = 0;
+    public int RecycleCount { get; set; }
     
     /// <summary>
     /// Last recycle date/time
@@ -174,13 +174,13 @@ public class Lead
     /// GMT offset for this lead's timezone
     /// </summary>
     [Range(-12, 14)]
-    public decimal GmtOffset { get; set; } = 0;
+    public decimal GmtOffset { get; set; }
     
     /// <summary>
     /// Current GMT offset accounting for DST
     /// </summary>
     [Range(-12, 14)]
-    public decimal GmtOffsetNow { get; set; } = 0;
+    public decimal GmtOffsetNow { get; set; }
     
     // Email addresses
     [StringLength(200)]
@@ -238,7 +238,7 @@ public class Lead
     /// <summary>
     /// Number of times this lead has been called
     /// </summary>
-    public int CallAttempts { get; set; } = 0;
+    public int CallAttempts { get; set; }
     
     /// <summary>
     /// Local call time for last call attempt
@@ -248,7 +248,7 @@ public class Lead
     /// <summary>
     /// Called since last reset flag
     /// </summary>
-    public bool CalledSinceLastReset { get; set; } = false;
+    public bool CalledSinceLastReset { get; set; }
     
     /// <summary>
     /// Date/time of the last call attempt
@@ -349,7 +349,7 @@ public class Lead
     /// <summary>
     /// Whether this lead should be excluded from calling (DNC list, opt-out, etc.)
     /// </summary>
-    public bool IsExcluded { get; set; } = false;
+    public bool IsExcluded { get; set; }
     
     /// <summary>
     /// Reason for exclusion
@@ -365,7 +365,7 @@ public class Lead
     /// <summary>
     /// Whether this lead has opted out of communications
     /// </summary>
-    public bool HasOptedOut { get; set; } = false;
+    public bool HasOptedOut { get; set; }
     
     /// <summary>
     /// Date when the lead opted out

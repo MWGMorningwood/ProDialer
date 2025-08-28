@@ -78,17 +78,17 @@ public class List
     /// <summary>
     /// Total number of leads in this list
     /// </summary>
-    public int TotalLeads { get; set; } = 0;
+    public int TotalLeads { get; set; }
     
     /// <summary>
     /// Number of leads that have been called at least once
     /// </summary>
-    public int CalledLeads { get; set; } = 0;
+    public int CalledLeads { get; set; }
     
     /// <summary>
     /// Number of leads that resulted in successful contacts
     /// </summary>
-    public int ContactedLeads { get; set; } = 0;
+    public int ContactedLeads { get; set; }
     
     /// <summary>
     /// Custom fields definition for leads in this list (JSON schema)
@@ -128,7 +128,7 @@ public class List
     /// <summary>
     /// Copy custom fields when handling duplicates
     /// </summary>
-    public bool CustomFieldsCopy { get; set; } = false;
+    public bool CustomFieldsCopy { get; set; }
     
     /// <summary>
     /// Allow modification of custom fields
@@ -248,7 +248,7 @@ public class List
     /// <summary>
     /// Number of resets performed today
     /// </summary>
-    public int ResetsToday { get; set; } = 0;
+    public int ResetsToday { get; set; }
     
     /// <summary>
     /// Last reset date/time

@@ -48,17 +48,17 @@ public class Disposition
     /// <summary>
     /// Whether this disposition indicates a sale
     /// </summary>
-    public bool IsSale { get; set; } = false;
+    public bool IsSale { get; set; }
     
     /// <summary>
     /// Whether this disposition requires a callback to be scheduled
     /// </summary>
-    public bool RequiresCallback { get; set; } = false;
+    public bool RequiresCallback { get; set; }
     
     /// <summary>
     /// Whether this disposition adds the lead to DNC list
     /// </summary>
-    public bool AddToDoNotCall { get; set; } = false;
+    public bool AddToDoNotCall { get; set; }
     
     /// <summary>
     /// Campaign this disposition belongs to (null for global dispositions)

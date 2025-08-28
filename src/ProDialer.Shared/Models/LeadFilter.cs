@@ -54,7 +54,7 @@ public class LeadFilter
     /// <summary>
     /// Stats: How many leads match this filter
     /// </summary>
-    public int MatchingLeadCount { get; set; } = 0;
+    public int MatchingLeadCount { get; set; }
     
     /// <summary>
     /// Last time this filter was applied

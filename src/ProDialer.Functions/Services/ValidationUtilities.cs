@@ -249,7 +249,7 @@ public static class ValidationUtilities
     {
         if (digits.Length < 3) return false;
 
-        for (int i = 1; i < digits.Length; i++)
+        for (var i = 1; i < digits.Length; i++)
         {
             if (digits[i] != digits[i-1] + 1) return false;
         }

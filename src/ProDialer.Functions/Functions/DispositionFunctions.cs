@@ -1,3 +1,6 @@
+using System.Net;
+using System.Text.Json;
+using System.Web;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.EntityFrameworkCore;
@@ -5,8 +8,6 @@ using Microsoft.Extensions.Logging;
 using ProDialer.Functions.Data;
 using ProDialer.Shared.DTOs;
 using ProDialer.Shared.Models;
-using System.Net;
-using System.Text.Json;
 
 namespace ProDialer.Functions.Functions;
 
@@ -14,18 +15,11 @@ namespace ProDialer.Functions.Functions;
 /// Azure Functions for managing disposition categories and codes
 /// Provides CRUD operations and disposition-specific functionality for VICIdial compatibility
 /// </summary>
-public class DispositionFunctions
+public class DispositionFunctions(ProDialerDbContext dbContext, ILogger<DispositionFunctions> logger)
 {
-    private readonly ProDialerDbContext _dbContext;
-    private readonly ILogger<DispositionFunctions> _logger;
-    private readonly JsonSerializerOptions _jsonOptions;
-
-    public DispositionFunctions(ProDialerDbContext dbContext, ILogger<DispositionFunctions> logger)
-    {
-        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-    }
+    private readonly ProDialerDbContext _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
+    private readonly ILogger<DispositionFunctions> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly JsonSerializerOptions _jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     #region Disposition Categories
 
@@ -198,7 +192,7 @@ public class DispositionFunctions
         {
             _logger.LogInformation("Retrieving disposition codes");
 
-            var query = System.Web.HttpUtility.ParseQueryString(req.Url.Query);
+            var query = HttpUtility.ParseQueryString(req.Url.Query);
             var categoryIdParam = query["categoryId"];
 
             var codesQuery = _dbContext.DispositionCodes
@@ -221,7 +215,7 @@ public class DispositionFunctions
                     Description = dc.Description,
                     Code = dc.Code,
                     CategoryId = dc.CategoryId,
-                    CategoryName = dc.Category!.Name,
+                    CategoryName = dc.Category.Name,
                     IsContact = dc.IsContact,
                     IsSale = dc.IsSale,
                     ShouldRecycle = dc.ShouldRecycle,

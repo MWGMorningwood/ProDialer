@@ -99,13 +99,13 @@
     [Parameter] public List<FilterItem>? Filters { get; set; }
     [Parameter] public int ActionsColumnWidth { get; set; } = 3;
     
-    [Parameter] public bool ShowSecondRow { get; set; } = false;
+    [Parameter] public bool ShowSecondRow { get; set; }
     [Parameter] public RenderFragment? SecondRowContent { get; set; }
     [Parameter] public RenderFragment? CustomActions { get; set; }
     
-    [Parameter] public int CurrentCount { get; set; } = 0;
-    [Parameter] public int TotalCount { get; set; } = 0;
-    [Parameter] public bool HasActiveFilters { get; set; } = false;
+    [Parameter] public int CurrentCount { get; set; }
+    [Parameter] public int TotalCount { get; set; }
+    [Parameter] public bool HasActiveFilters { get; set; }
     [Parameter] public RenderFragment? ResultSummary { get; set; }
     
     [Parameter] public EventCallback<string> OnSearchChanged { get; set; }
@@ -126,7 +126,7 @@
         public FilterType Type { get; set; } = FilterType.Dropdown;
         public int ColumnWidth { get; set; } = 2;
         public string Value { get; set; } = string.Empty;
-        public bool BoolValue { get; set; } = false;
+        public bool BoolValue { get; set; }
         public DateTime? DateValue { get; set; }
         public string? CheckboxLabel { get; set; }
         public List<FilterOption>? Options { get; set; }

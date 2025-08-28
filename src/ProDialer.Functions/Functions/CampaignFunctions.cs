@@ -1,3 +1,5 @@
+using System.Net;
+using System.Text.Json;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.EntityFrameworkCore;
@@ -5,8 +7,6 @@ using Microsoft.Extensions.Logging;
 using ProDialer.Functions.Data;
 using ProDialer.Shared.DTOs;
 using ProDialer.Shared.Models;
-using System.Net;
-using System.Text.Json;
 
 namespace ProDialer.Functions.Functions;
 
@@ -14,18 +14,11 @@ namespace ProDialer.Functions.Functions;
 /// Azure Functions for managing campaigns
 /// Provides CRUD operations and campaign-specific functionality with comprehensive VICIdial feature support
 /// </summary>
-public class CampaignFunctions
+public class CampaignFunctions(ProDialerDbContext dbContext, ILogger<CampaignFunctions> logger)
 {
-    private readonly ProDialerDbContext _dbContext;
-    private readonly ILogger<CampaignFunctions> _logger;
-    private readonly JsonSerializerOptions _jsonOptions;
-
-    public CampaignFunctions(ProDialerDbContext dbContext, ILogger<CampaignFunctions> logger)
-    {
-        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-    }
+    private readonly ProDialerDbContext _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
+    private readonly ILogger<CampaignFunctions> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly JsonSerializerOptions _jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     [Function("GetCampaigns")]
     public async Task<HttpResponseData> GetCampaigns([HttpTrigger(AuthorizationLevel.Function, "get", Route = "campaigns")] HttpRequestData req)

@@ -1,5 +1,4 @@
 @page "/dialing"
-@using ProDialer.Shared.DTOs
 @inject HttpClient Http
 @inject IJSRuntime JSRuntime
 @implements IDisposable
@@ -484,7 +483,7 @@
     private List<LeadDto>? searchedLeads;
     
     private string activeTab = "campaigns";
-    private bool isProcessing = false;
+    private bool isProcessing;
     private string leadSearchTerm = "";
     
     private ManualCallRequest manualCallRequest = new();

@@ -1,6 +1,7 @@
+using System.Text.Json;
 using Azure.Data.Tables;
 using Microsoft.Extensions.Logging;
-using System.Text.Json;
+using ProDialer.Shared.DTOs;
 
 namespace ProDialer.Functions.Services;
 
@@ -8,10 +9,10 @@ namespace ProDialer.Functions.Services;
 /// Service for managing non-relational data in Azure Table Storage
 /// Handles agent sessions, real-time status, and other transient data
 /// </summary>
-public class TableStorageService
+public class TableStorageService(TableServiceClient tableServiceClient, ILogger<TableStorageService> logger)
 {
-    private readonly TableServiceClient _tableServiceClient;
-    private readonly ILogger<TableStorageService> _logger;
+    private readonly TableServiceClient _tableServiceClient = tableServiceClient ?? throw new ArgumentNullException(nameof(tableServiceClient));
+    private readonly ILogger<TableStorageService> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     
     // Table names for different entity types
     private const string AgentSessionsTable = "AgentSessions";
@@ -20,12 +21,6 @@ public class TableStorageService
     private const string PreviewSessionsTable = "PreviewSessions";
     private const string CallSessionsTable = "CallSessions";
     private const string ManualDialQueueTable = "ManualDialQueue";
-
-    public TableStorageService(TableServiceClient tableServiceClient, ILogger<TableStorageService> logger)
-    {
-        _tableServiceClient = tableServiceClient ?? throw new ArgumentNullException(nameof(tableServiceClient));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-    }
 
     /// <summary>
     /// Initializes all required tables if they don't exist
@@ -284,7 +279,7 @@ public class TableStorageService
     /// <summary>
     /// Updates or inserts an agent's status in Table Storage
     /// </summary>
-    public async Task UpsertAgentStatusAsync(ProDialer.Shared.DTOs.AgentStatusDto statusDto)
+    public async Task UpsertAgentStatusAsync(AgentStatusDto statusDto)
     {
         try
         {
@@ -315,7 +310,7 @@ public class TableStorageService
     /// <summary>
     /// Gets an agent's current status from Table Storage
     /// </summary>
-    public async Task<ProDialer.Shared.DTOs.AgentStatusDto?> GetAgentStatusAsync(int agentId)
+    public async Task<AgentStatusDto?> GetAgentStatusAsync(int agentId)
     {
         try
         {
@@ -328,7 +323,7 @@ public class TableStorageService
             }
 
             var entity = response.Value!;
-            return new ProDialer.Shared.DTOs.AgentStatusDto
+            return new AgentStatusDto
             {
                 AgentId = agentId,
                 Status = entity.GetString("Status") ?? "Unknown",
@@ -350,18 +345,18 @@ public class TableStorageService
     /// <summary>
     /// Gets all agent statuses from Table Storage
     /// </summary>
-    public async Task<List<ProDialer.Shared.DTOs.AgentStatusDto>> GetAllAgentStatusesAsync()
+    public async Task<List<AgentStatusDto>> GetAllAgentStatusesAsync()
     {
         try
         {
             var tableClient = _tableServiceClient.GetTableClient("AgentStatus");
-            var statuses = new List<ProDialer.Shared.DTOs.AgentStatusDto>();
+            var statuses = new List<AgentStatusDto>();
 
             await foreach (var entity in tableClient.QueryAsync<TableEntity>(filter: "PartitionKey eq 'AgentStatus'"))
             {
                 if (int.TryParse(entity.RowKey, out var agentId))
                 {
-                    statuses.Add(new ProDialer.Shared.DTOs.AgentStatusDto
+                    statuses.Add(new AgentStatusDto
                     {
                         AgentId = agentId,
                         Status = entity.GetString("Status") ?? "Unknown",
@@ -380,7 +375,7 @@ public class TableStorageService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to get all agent statuses");
-            return new List<ProDialer.Shared.DTOs.AgentStatusDto>();
+            return new List<AgentStatusDto>();
         }
     }
 
@@ -540,7 +535,7 @@ public class TableStorageService
             await foreach (var entity in tableClient.QueryAsync<TableEntity>(
                 filter: $"PartitionKey eq 'Agent_{agentId}' and Status eq 'QUEUED'"))
             {
-                if (entity.GetInt32("LeadId") is int leadId)
+                if (entity.GetInt32("LeadId") is { } leadId)
                 {
                     leadIds.Add(leadId);
                 }

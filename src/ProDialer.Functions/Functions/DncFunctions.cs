@@ -1,3 +1,6 @@
+using System.Net;
+using System.Text.Json;
+using System.Web;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.EntityFrameworkCore;
@@ -5,8 +8,6 @@ using Microsoft.Extensions.Logging;
 using ProDialer.Functions.Data;
 using ProDialer.Shared.DTOs;
 using ProDialer.Shared.Models;
-using System.Net;
-using System.Text.Json;
 
 namespace ProDialer.Functions.Functions;
 
@@ -14,18 +15,11 @@ namespace ProDialer.Functions.Functions;
 /// Azure Functions for managing Do Not Call (DNC) lists and numbers
 /// Provides CRUD operations and DNC compliance functionality for VICIdial compatibility
 /// </summary>
-public class DncFunctions
+public class DncFunctions(ProDialerDbContext dbContext, ILogger<DncFunctions> logger)
 {
-    private readonly ProDialerDbContext _dbContext;
-    private readonly ILogger<DncFunctions> _logger;
-    private readonly JsonSerializerOptions _jsonOptions;
-
-    public DncFunctions(ProDialerDbContext dbContext, ILogger<DncFunctions> logger)
-    {
-        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-    }
+    private readonly ProDialerDbContext _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
+    private readonly ILogger<DncFunctions> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly JsonSerializerOptions _jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     #region DNC Lists
 
@@ -237,7 +231,7 @@ public class DncFunctions
                 return notFound;
             }
 
-            var query = System.Web.HttpUtility.ParseQueryString(req.Url.Query);
+            var query = HttpUtility.ParseQueryString(req.Url.Query);
             var page = int.TryParse(query["page"], out var p) ? p : 1;
             var pageSize = int.TryParse(query["pageSize"], out var ps) ? Math.Min(ps, 1000) : 50;
 
@@ -255,7 +249,7 @@ public class DncFunctions
                 {
                     Id = dn.Id,
                     DncListId = dn.DncListId,
-                    DncListName = dn.DncList!.Name,
+                    DncListName = dn.DncList.Name,
                     PhoneNumber = dn.PhoneNumber,
                     PhoneCode = dn.PhoneCode,
                     Reason = dn.Reason,

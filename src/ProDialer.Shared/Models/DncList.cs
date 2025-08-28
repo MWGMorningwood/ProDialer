@@ -46,7 +46,7 @@ public class DncList
     /// <summary>
     /// Total phone numbers in this DNC list
     /// </summary>
-    public int TotalNumbers { get; set; } = 0;
+    public int TotalNumbers { get; set; }
     
     /// <summary>
     /// Last time DNC list was updated

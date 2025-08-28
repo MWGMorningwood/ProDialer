@@ -10,7 +10,7 @@
 
 @code {
     [Parameter] public int Priority { get; set; } = 5;
-    [Parameter] public bool ShowIcon { get; set; } = false;
+    [Parameter] public bool ShowIcon { get; set; }
     [Parameter] public string Size { get; set; } = "normal"; // small, normal, large
 
     private string GetPriorityClass()

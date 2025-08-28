@@ -123,13 +123,13 @@
     [Parameter] public string EmptyMessage { get; set; } = "No items to display.";
     [Parameter] public RenderFragment? EmptyAction { get; set; }
     
-    [Parameter] public bool ShowPagination { get; set; } = false;
-    [Parameter] public int TotalCount { get; set; } = 0;
-    [Parameter] public bool IsLoadingMore { get; set; } = false;
+    [Parameter] public bool ShowPagination { get; set; }
+    [Parameter] public int TotalCount { get; set; }
+    [Parameter] public bool IsLoadingMore { get; set; }
     [Parameter] public EventCallback OnLoadMore { get; set; }
     
     [Parameter] public string SortColumn { get; set; } = string.Empty;
-    [Parameter] public bool SortDescending { get; set; } = false;
+    [Parameter] public bool SortDescending { get; set; }
     [Parameter] public EventCallback<(string Column, bool Descending)> OnSortChanged { get; set; }
 
     private async Task OnSort(string columnName)

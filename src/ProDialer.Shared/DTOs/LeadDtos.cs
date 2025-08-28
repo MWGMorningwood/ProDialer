@@ -250,9 +250,9 @@ public class LeadSummaryDto
     public string Status { get; set; } = string.Empty;
     public string? User { get; set; }
     public int Priority { get; set; }
-    public int Rank { get; set; } = 0;
+    public int Rank { get; set; }
     public int CallCount { get; set; }
-    public int CalledCount { get; set; } = 0;
+    public int CalledCount { get; set; }
     public int QualityScore { get; set; } = 50;
     public string LifecycleStage { get; set; } = "NEW";
     public DateTime? LastCallAttempt { get; set; }
@@ -306,9 +306,9 @@ public class LeadDetailDto : LeadSummaryDto
     
     // Extended call management
     public int CallAttempts { get; set; }
-    public int RecycleCount { get; set; } = 0;
+    public int RecycleCount { get; set; }
     public DateTime? LastLocalCallTime { get; set; }
-    public bool CalledSinceLastReset { get; set; } = false;
+    public bool CalledSinceLastReset { get; set; }
     public DateTime? LastCalledAt { get; set; }
     public DateTime? LastContactedAt { get; set; }
     public DateTime? NextCallAt { get; set; }
@@ -318,8 +318,8 @@ public class LeadDetailDto : LeadSummaryDto
     
     // Lead management
     public int? EntryListId { get; set; }
-    public decimal GmtOffset { get; set; } = 0;
-    public decimal GmtOffsetNow { get; set; } = 0;
+    public decimal GmtOffset { get; set; }
+    public decimal GmtOffsetNow { get; set; }
     
     // Security and verification
     public string? SecurityPhrase { get; set; }
@@ -358,20 +358,20 @@ public class LeadDetailDto : LeadSummaryDto
     public DateTime ModifyDate { get; set; }
     
     // Call history
-    public List<CallLogSummaryDto> CallHistory { get; set; } = new();
+    public List<CallLogSummaryDto> CallHistory { get; set; } = [];
 }
 
 public class BulkLeadImportDto
 {
     public int ListId { get; set; }
-    public List<CreateLeadDto> Leads { get; set; } = new();
+    public List<CreateLeadDto> Leads { get; set; } = [];
     public bool SkipDuplicates { get; set; } = true;
     public string? DuplicateCheckField { get; set; } = "PrimaryPhone";
 }
 
 public class LeadListResponseDto
 {
-    public List<LeadSummaryDto> Leads { get; set; } = new();
+    public List<LeadSummaryDto> Leads { get; set; } = [];
     public int TotalCount { get; set; }
     public int Page { get; set; }
     public int PageSize { get; set; }

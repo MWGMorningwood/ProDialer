@@ -94,17 +94,17 @@ public class CallLog
     /// <summary>
     /// Total duration of the call in seconds
     /// </summary>
-    public int DurationSeconds { get; set; } = 0;
+    public int DurationSeconds { get; set; }
     
     /// <summary>
     /// Duration the call was ringing before being answered or ended
     /// </summary>
-    public int RingDurationSeconds { get; set; } = 0;
+    public int RingDurationSeconds { get; set; }
     
     /// <summary>
     /// Duration of the actual conversation (after answer, before hangup)
     /// </summary>
-    public int TalkDurationSeconds { get; set; } = 0;
+    public int TalkDurationSeconds { get; set; }
     
     /// <summary>
     /// Cost of the call (if available from the communication service)
@@ -132,7 +132,7 @@ public class CallLog
     /// <summary>
     /// Whether answering machine was detected
     /// </summary>
-    public bool AnsweringMachineDetected { get; set; } = false;
+    public bool AnsweringMachineDetected { get; set; }
     
     /// <summary>
     /// Confidence level of answering machine detection (0-100)
@@ -143,7 +143,7 @@ public class CallLog
     /// <summary>
     /// Whether the call was transferred to another agent
     /// </summary>
-    public bool WasTransferred { get; set; } = false;
+    public bool WasTransferred { get; set; }
     
     /// <summary>
     /// Agent the call was transferred to
@@ -154,7 +154,7 @@ public class CallLog
     /// <summary>
     /// Whether the call was recorded
     /// </summary>
-    public bool WasRecorded { get; set; } = false;
+    public bool WasRecorded { get; set; }
     
     /// <summary>
     /// URL or path to the call recording
@@ -215,7 +215,7 @@ public class CallLog
     /// <summary>
     /// Agent wrapup time in seconds
     /// </summary>
-    public int WrapupSeconds { get; set; } = 0;
+    public int WrapupSeconds { get; set; }
     
     /// <summary>
     /// Compliance flags (JSON): {"timezone_valid": true, "dnc_checked": true}
@@ -225,7 +225,7 @@ public class CallLog
     /// <summary>
     /// Whether this call was monitored
     /// </summary>
-    public bool WasMonitored { get; set; } = false;
+    public bool WasMonitored { get; set; }
     
     /// <summary>
     /// Three-way call participants (JSON array)

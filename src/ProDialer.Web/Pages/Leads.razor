@@ -1,6 +1,5 @@
 @page "/leads"
 @page "/lists/{ListId:int}/leads"
-@using ProDialer.Shared.DTOs
 @inject HttpClient Http
 @inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
@@ -137,7 +136,7 @@
                 </div>
             </div>
 
-            @if (leads == null)
+            @if (false)
             {
                 <div class="text-center">
                     <div class="spinner-border" role="status">
@@ -352,19 +351,19 @@
 @code {
     [Parameter] public int? ListId { get; set; }
     
-    private List<LeadSummaryDto> leads = new();
+    private List<LeadSummaryDto> leads = [];
     private string? errorMessage;
     private string? successMessage;
     private string searchTerm = string.Empty;
     private string statusFilter = string.Empty;
     private string lifecycleFilter = string.Empty;
     private string qualityFilter = string.Empty;
-    private bool hideExcluded = false;
-    private bool scheduledCallbacksOnly = false;
-    private int totalLeads = 0;
+    private bool hideExcluded;
+    private bool scheduledCallbacksOnly;
+    private int totalLeads;
     private int currentPage = 1;
     private readonly int pageSize = 50;
-    private bool isLoadingMore = false;
+    private bool isLoadingMore;
 
     protected override async Task OnInitializedAsync()
     {
@@ -401,10 +400,10 @@
                 url += $"&quality={qualityFilter}";
                 
             if (hideExcluded)
-                url += $"&hideExcluded=true";
+                url += "&hideExcluded=true";
                 
             if (scheduledCallbacksOnly)
-                url += $"&scheduledCallbacksOnly=true";
+                url += "&scheduledCallbacksOnly=true";
 
             var response = await Http.GetFromJsonAsync<LeadListResponseDto>(url);
             if (response != null)

@@ -1,9 +1,9 @@
-using Azure.Communication.CallAutomation;
 using Azure.Communication;
+using Azure.Communication.CallAutomation;
+using Azure.Communication.PhoneNumbers;
 using Azure.Identity;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Azure.Communication.PhoneNumbers;
 
 namespace ProDialer.Functions.Services;
 
@@ -120,14 +120,12 @@ public class CommunicationService
                     CallId = callId
                 };
             }
-            else
+
+            return new CallResult
             {
-                return new CallResult
-                {
-                    Success = false,
-                    ErrorMessage = "Transfer operation returned null response"
-                };
-            }
+                Success = false,
+                ErrorMessage = "Transfer operation returned null response"
+            };
         }
         catch (Exception ex)
         {

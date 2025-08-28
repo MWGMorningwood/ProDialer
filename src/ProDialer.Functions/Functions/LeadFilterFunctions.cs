@@ -1,3 +1,5 @@
+using System.Net;
+using System.Text.Json;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.EntityFrameworkCore;
@@ -5,8 +7,6 @@ using Microsoft.Extensions.Logging;
 using ProDialer.Functions.Data;
 using ProDialer.Shared.DTOs;
 using ProDialer.Shared.Models;
-using System.Net;
-using System.Text.Json;
 
 namespace ProDialer.Functions.Functions;
 
@@ -14,18 +14,11 @@ namespace ProDialer.Functions.Functions;
 /// Azure Functions for managing lead filters
 /// Provides CRUD operations and lead filtering functionality for VICIdial compatibility
 /// </summary>
-public class LeadFilterFunctions
+public class LeadFilterFunctions(ProDialerDbContext dbContext, ILogger<LeadFilterFunctions> logger)
 {
-    private readonly ProDialerDbContext _dbContext;
-    private readonly ILogger<LeadFilterFunctions> _logger;
-    private readonly JsonSerializerOptions _jsonOptions;
-
-    public LeadFilterFunctions(ProDialerDbContext dbContext, ILogger<LeadFilterFunctions> logger)
-    {
-        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-    }
+    private readonly ProDialerDbContext _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
+    private readonly ILogger<LeadFilterFunctions> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly JsonSerializerOptions _jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     [Function("GetLeadFilters")]
     public async Task<HttpResponseData> GetLeadFilters([HttpTrigger(AuthorizationLevel.Function, "get", Route = "lead-filters")] HttpRequestData req)

@@ -1,6 +1,5 @@
-@* Input Group Component - Reusable form input with label and validation *@
-@using Microsoft.AspNetCore.Components.Forms
 @using System.Linq.Expressions
+@* Input Group Component - Reusable form input with label and validation *@
 
 <div class="@ContainerClass">
     <label for="@InputId" class="form-label">
@@ -76,7 +75,7 @@
     [Parameter] public string InputId { get; set; } = Guid.NewGuid().ToString();
     [Parameter] public string? Placeholder { get; set; }
     [Parameter] public string? HelpText { get; set; }
-    [Parameter] public bool Required { get; set; } = false;
+    [Parameter] public bool Required { get; set; }
     [Parameter] public bool ShowValidation { get; set; } = true;
     
     [Parameter] public InputGroupType InputType { get; set; } = InputGroupType.Text;
@@ -86,21 +85,21 @@
     [Parameter] public EventCallback<string> TextValueChanged { get; set; }
     
     // Number inputs
-    [Parameter] public int NumberValue { get; set; } = 0;
+    [Parameter] public int NumberValue { get; set; }
     [Parameter] public EventCallback<int> NumberValueChanged { get; set; }
     [Parameter] public int? NullableNumberValue { get; set; }
     [Parameter] public EventCallback<int?> NullableNumberValueChanged { get; set; }
-    [Parameter] public decimal DecimalValue { get; set; } = 0;
+    [Parameter] public decimal DecimalValue { get; set; }
     [Parameter] public EventCallback<decimal> DecimalValueChanged { get; set; }
     [Parameter] public int? Min { get; set; }
     [Parameter] public int? Max { get; set; }
     [Parameter] public decimal? Step { get; set; }
     
     // Boolean inputs
-    [Parameter] public bool BoolValue { get; set; } = false;
+    [Parameter] public bool BoolValue { get; set; }
     [Parameter] public EventCallback<bool> BoolValueChanged { get; set; }
     [Parameter] public string CheckboxLabel { get; set; } = string.Empty;
-    [Parameter] public bool CheckboxInline { get; set; } = false;
+    [Parameter] public bool CheckboxInline { get; set; }
     
     // Date inputs
     [Parameter] public DateTime? DateValue { get; set; }

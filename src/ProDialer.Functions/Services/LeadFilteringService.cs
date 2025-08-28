@@ -1,8 +1,8 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using ProDialer.Functions.Data;
 using ProDialer.Shared.Models;
-using System.Text.Json;
 
 namespace ProDialer.Functions.Services;
 
@@ -10,16 +10,10 @@ namespace ProDialer.Functions.Services;
 /// Service for advanced lead filtering and selection algorithms
 /// Implements VICIdial-style lead filtering capabilities
 /// </summary>
-public class LeadFilteringService
+public class LeadFilteringService(ILogger<LeadFilteringService> logger, ProDialerDbContext context)
 {
-    private readonly ILogger<LeadFilteringService> _logger;
-    private readonly ProDialerDbContext _context;
-
-    public LeadFilteringService(ILogger<LeadFilteringService> logger, ProDialerDbContext context)
-    {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _context = context ?? throw new ArgumentNullException(nameof(context));
-    }
+    private readonly ILogger<LeadFilteringService> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ProDialerDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
 
     /// <summary>
     /// Applies lead filtering based on campaign and list settings
@@ -132,8 +126,7 @@ public class LeadFilteringService
     private IQueryable<Lead> ApplyPhoneValidationFilters(IQueryable<Lead> query)
     {
         return query.Where(l => 
-            l.PhoneValidationStatus == "VALID" || 
-            l.PhoneValidationStatus == null || // Allow unvalidated for now
+            l.PhoneValidationStatus == "VALID" || // Allow unvalidated for now
             l.PhoneValidationStatus == "UNVALIDATED");
     }
 
@@ -296,7 +289,7 @@ public class LeadFilteringService
                 // Simple parsing - in production you'd use System.Text.Json
                 // Look for "delay_hours": value pattern
                 var rules = campaign.RecyclingRules;
-                var delayIndex = rules.IndexOf("delay_hours");
+                var delayIndex = rules.IndexOf("delay_hours", StringComparison.Ordinal);
                 if (delayIndex > 0)
                 {
                     var startIndex = rules.IndexOf(':', delayIndex) + 1;
@@ -353,7 +346,7 @@ public class LeadFilteringService
                 .Where(l => listIds.Contains(l.ListId))
                 .ToListAsync();
 
-            int updatedCount = 0;
+            var updatedCount = 0;
 
             foreach (var lead in leads)
             {
@@ -391,7 +384,7 @@ public class LeadFilteringService
     /// <returns>Quality score (0-100)</returns>
     private async Task<int> CalculateLeadQualityScore(Lead lead)
     {
-        int score = 50; // Base score
+        var score = 50; // Base score
 
         // Phone validation score (20 points max)
         if (lead.PhoneValidationStatus == "VALID")
@@ -436,10 +429,10 @@ public class LeadFilteringService
         }
 
         // Exclusion penalties
-        if (lead.IsExcluded == true)
+        if (lead.IsExcluded)
             score -= 30;
         
-        if (lead.IsExcluded == true)
+        if (lead.IsExcluded)
             score -= 50;
 
         // Timezone validation bonus (5 points)

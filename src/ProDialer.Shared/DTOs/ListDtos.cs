@@ -29,7 +29,7 @@ public class CreateListDto
     public string? CampaignCallerIdOverride { get; set; }
     public decimal ListMixRatio { get; set; } = 1.0m;
     public string DuplicateCheckMethod { get; set; } = "PHONE";
-    public bool CustomFieldsCopy { get; set; } = false;
+    public bool CustomFieldsCopy { get; set; }
     public bool CustomFieldsModify { get; set; } = true;
     public bool ResetLeadCalledCount { get; set; } = true;
     public string? PhoneValidationSettings { get; set; }

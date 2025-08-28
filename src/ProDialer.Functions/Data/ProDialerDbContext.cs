@@ -7,12 +7,8 @@ namespace ProDialer.Functions.Data;
 /// Database context for ProDialer application using Entity Framework Core
 /// Manages campaigns, lists, leads, agents, and call logs
 /// </summary>
-public class ProDialerDbContext : DbContext
+public class ProDialerDbContext(DbContextOptions<ProDialerDbContext> options) : DbContext(options)
 {
-    public ProDialerDbContext(DbContextOptions<ProDialerDbContext> options) : base(options)
-    {
-    }
-
     // Main entity sets
     public DbSet<Campaign> Campaigns { get; set; } = null!;
     public DbSet<List> Lists { get; set; } = null!;
@@ -102,6 +98,13 @@ public class ProDialerDbContext : DbContext
             entity.HasIndex(e => e.Priority);
             entity.HasIndex(e => e.CreatedAt);
             entity.HasIndex(e => e.NextAgentCall);
+
+            // Align LeadFilter relationship to existing DB column created by initial migration
+            entity.Property(e => e.LeadFilterId).HasColumnName("LeadFilterId1");
+            entity.HasOne(e => e.LeadFilter)
+                  .WithMany(lf => lf.Campaigns)
+                  .HasForeignKey(e => e.LeadFilterId)
+                  .OnDelete(DeleteBehavior.SetNull);
         });
 
         // Configure List entity with VICIdial enhancements
@@ -220,7 +223,6 @@ public class ProDialerDbContext : DbContext
             entity.Property(e => e.User).HasMaxLength(20);
             entity.Property(e => e.Priority).HasDefaultValue(5);
             entity.Property(e => e.CallAttempts).HasDefaultValue(0);
-            entity.Property(e => e.CalledSinceLastReset).HasDefaultValue(false);
             entity.Property(e => e.LastHandlerAgent).HasMaxLength(100);
             entity.Property(e => e.Notes).HasMaxLength(2000);
             entity.Property(e => e.LastCallOutcome).HasMaxLength(50);
@@ -336,7 +338,7 @@ public class ProDialerDbContext : DbContext
             
             // Foreign key relationships
             entity.HasOne(e => e.Campaign)
-                  .WithMany()
+                  .WithMany(c => c.CallLogs)
                   .HasForeignKey(e => e.CampaignId)
                   .OnDelete(DeleteBehavior.Restrict);
             
@@ -346,7 +348,7 @@ public class ProDialerDbContext : DbContext
                   .OnDelete(DeleteBehavior.Restrict);
             
             entity.HasOne(e => e.DispositionCode)
-                  .WithMany()
+                  .WithMany(dc => dc.CallLogs)
                   .HasForeignKey(e => e.DispositionCodeId)
                   .OnDelete(DeleteBehavior.SetNull);
             
@@ -403,180 +405,8 @@ public class ProDialerDbContext : DbContext
             entity.Property(e => e.IsActive).HasDefaultValue(true);
             entity.Property(e => e.Scope).HasMaxLength(50).HasDefaultValue("SYSTEM_WIDE");
             entity.Property(e => e.TotalNumbers).HasDefaultValue(0);
-            entity.Property(e => e.Source).HasMaxLength(100).HasDefaultValue("MANUAL");
-            entity.Property(e => e.AutoScrubbing).HasDefaultValue(true);
-            entity.Property(e => e.CreatedBy).HasMaxLength(100);
-            entity.Property(e => e.UpdatedBy).HasMaxLength(100);
             
-            entity.HasOne(e => e.Campaign)
-                  .WithMany()
-                  .HasForeignKey(e => e.CampaignId)
-                  .OnDelete(DeleteBehavior.SetNull);
-            
-            entity.HasOne(e => e.List)
-                  .WithMany()
-                  .HasForeignKey(e => e.ListId)
-                  .OnDelete(DeleteBehavior.SetNull);
-            
-            entity.HasIndex(e => e.Name);
-            entity.HasIndex(e => e.Scope);
-            entity.HasIndex(e => e.IsActive);
-            entity.HasIndex(e => e.CreatedAt);
-        });
-
-        // Configure DncNumber entity
-        modelBuilder.Entity<DncNumber>(entity =>
-        {
-            entity.ToTable("DncNumbers");
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.PhoneNumber).IsRequired().HasMaxLength(20);
-            entity.Property(e => e.PhoneCode).HasMaxLength(4).HasDefaultValue("1");
-            entity.Property(e => e.Reason).HasMaxLength(100).HasDefaultValue("OPT_OUT");
-            entity.Property(e => e.AddedAt);
-            entity.Property(e => e.Notes).HasMaxLength(500);
-            entity.Property(e => e.AddedBy).HasMaxLength(100);
-            
-            entity.HasOne(e => e.DncList)
-                  .WithMany(d => d.DncNumbers)
-                  .HasForeignKey(e => e.DncListId)
-                  .OnDelete(DeleteBehavior.Cascade);
-            
-            entity.HasIndex(e => e.PhoneNumber);
-            entity.HasIndex(e => e.DncListId);
-            entity.HasIndex(e => e.AddedAt);
-        });
-
-        // Configure DispositionCategory entity
-        modelBuilder.Entity<DispositionCategory>(entity =>
-        {
-            entity.ToTable("DispositionCategories");
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.Description).HasMaxLength(500);
-            entity.Property(e => e.Code).IsRequired().HasMaxLength(20);
-            entity.Property(e => e.Color).HasMaxLength(7).HasDefaultValue("#808080");
-            entity.Property(e => e.DisplayOrder).HasDefaultValue(0);
-            entity.Property(e => e.IsActive).HasDefaultValue(true);
-            
-            entity.HasIndex(e => e.Code).IsUnique();
-            entity.HasIndex(e => e.Name);
-            entity.HasIndex(e => e.IsActive);
-        });
-
-        // Configure DispositionCode entity
-        modelBuilder.Entity<DispositionCode>(entity =>
-        {
-            entity.ToTable("DispositionCodes");
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.Description).HasMaxLength(500);
-            entity.Property(e => e.Code).IsRequired().HasMaxLength(20);
-            entity.Property(e => e.IsContact).HasDefaultValue(false);
-            entity.Property(e => e.IsSale).HasDefaultValue(false);
-            entity.Property(e => e.ShouldRecycle).HasDefaultValue(false);
-            entity.Property(e => e.RecycleDelayHours).HasDefaultValue(24);
-            entity.Property(e => e.RequiresCallback).HasDefaultValue(false);
-            entity.Property(e => e.RequiredFields).HasColumnType("nvarchar(max)");
-            entity.Property(e => e.AutoActions).HasColumnType("nvarchar(max)");
-            entity.Property(e => e.HotKey).HasMaxLength(1);
-            entity.Property(e => e.DisplayOrder).HasDefaultValue(0);
-            entity.Property(e => e.IsActive).HasDefaultValue(true);
-            entity.Property(e => e.UsageCount).HasDefaultValue(0);
-            
-            entity.HasOne(e => e.Category)
-                  .WithMany(c => c.DispositionCodes)
-                  .HasForeignKey(e => e.CategoryId)
-                  .OnDelete(DeleteBehavior.Restrict);
-            
-            entity.HasIndex(e => e.Code).IsUnique();
-            entity.HasIndex(e => e.Name);
-            entity.HasIndex(e => e.CategoryId);
-            entity.HasIndex(e => e.IsActive);
-            entity.HasIndex(e => e.HotKey);
-        });
-
-        // Configure AlternatePhone entity
-        modelBuilder.Entity<AlternatePhone>(entity =>
-        {
-            entity.ToTable("AlternatePhones");
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.PhoneNumber).IsRequired().HasMaxLength(20);
-            entity.Property(e => e.PhoneCode).HasMaxLength(4).HasDefaultValue("1");
-            entity.Property(e => e.PhoneType).HasMaxLength(20).HasDefaultValue("OTHER");
-            entity.Property(e => e.Priority).HasDefaultValue(1);
-            entity.Property(e => e.Status).HasMaxLength(20).HasDefaultValue("ACTIVE");
-            entity.Property(e => e.CallAttempts).HasDefaultValue(0);
-            entity.Property(e => e.LastCallOutcome).HasMaxLength(50);
-            entity.Property(e => e.IsValidated).HasDefaultValue(false);
-            entity.Property(e => e.ValidationResult).HasMaxLength(20).HasDefaultValue("UNKNOWN");
-            entity.Property(e => e.Carrier).HasMaxLength(100);
-            entity.Property(e => e.LineType).HasMaxLength(20);
-            entity.Property(e => e.TimeZone).HasMaxLength(100);
-            entity.Property(e => e.BestCallTime).HasColumnType("nvarchar(max)");
-            entity.Property(e => e.Notes).HasMaxLength(500);
-            entity.Property(e => e.IsActive).HasDefaultValue(true);
-            entity.Property(e => e.CreatedBy).HasMaxLength(100);
-            entity.Property(e => e.UpdatedBy).HasMaxLength(100);
-            
-            entity.HasOne(e => e.Lead)
-                  .WithMany()
-                  .HasForeignKey(e => e.LeadId)
-                  .OnDelete(DeleteBehavior.Cascade);
-            
-            entity.HasIndex(e => e.LeadId);
-            entity.HasIndex(e => e.PhoneNumber);
-            entity.HasIndex(e => e.PhoneType);
-            entity.HasIndex(e => e.Priority);
-            entity.HasIndex(e => e.Status);
-            entity.HasIndex(e => e.ValidationResult);
-            entity.HasIndex(e => e.CreatedAt);
-        });
-
-        // Configure Agent entity
-        modelBuilder.Entity<Agent>(entity =>
-        {
-            entity.ToTable("Agents");
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.FirstName).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.LastName).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.Email).HasMaxLength(200);
-            entity.Property(e => e.PhoneNumber).HasMaxLength(20);
-            entity.Property(e => e.Status).HasMaxLength(50).HasDefaultValue("Offline");
-            entity.Property(e => e.SkillLevel).HasDefaultValue(5);
-            entity.Property(e => e.IsActive).HasDefaultValue(true);
-            entity.Property(e => e.MaxConcurrentCalls).HasDefaultValue(1);
-            
-            entity.HasIndex(e => e.FirstName);
-            entity.HasIndex(e => e.LastName);
-            entity.HasIndex(e => e.Email);
-            entity.HasIndex(e => e.Status);
-            entity.HasIndex(e => e.IsActive);
-        });
-
-        // Configure CampaignList junction table
-        modelBuilder.Entity<CampaignList>(entity =>
-        {
-            entity.ToTable("CampaignLists");
-            entity.HasKey(e => new { e.CampaignId, e.ListId });
-            
-            entity.HasOne(e => e.Campaign)
-                  .WithMany(c => c.CampaignLists)
-                  .HasForeignKey(e => e.CampaignId)
-                  .OnDelete(DeleteBehavior.Cascade);
-            
-            entity.HasOne(e => e.List)
-                  .WithMany(l => l.CampaignLists)
-                  .HasForeignKey(e => e.ListId)
-                  .OnDelete(DeleteBehavior.Cascade);
-            
-            entity.Property(e => e.Priority).HasDefaultValue(5);
-            entity.Property(e => e.IsActive).HasDefaultValue(true);
-            entity.Property(e => e.AddedBy).HasMaxLength(100);
-            
-            entity.HasIndex(e => e.CampaignId);
-            entity.HasIndex(e => e.ListId);
-            entity.HasIndex(e => e.Priority);
-            entity.HasIndex(e => e.IsActive);
+            // Indexes can be added as needed
         });
     }
 }

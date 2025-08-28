@@ -36,15 +36,15 @@ public class CreateDispositionCodeDto
     public string? Description { get; set; }
     public string Code { get; set; } = string.Empty;
     public int CategoryId { get; set; }
-    public bool IsContact { get; set; } = false;
-    public bool IsSale { get; set; } = false;
-    public bool ShouldRecycle { get; set; } = false;
+    public bool IsContact { get; set; }
+    public bool IsSale { get; set; }
+    public bool ShouldRecycle { get; set; }
     public int RecycleDelayHours { get; set; } = 24;
-    public bool RequiresCallback { get; set; } = false;
+    public bool RequiresCallback { get; set; }
     public string? RequiredFields { get; set; }
     public string? AutoActions { get; set; }
     public string? HotKey { get; set; }
-    public int DisplayOrder { get; set; } = 0;
+    public int DisplayOrder { get; set; }
     public bool IsActive { get; set; } = true;
 }
 

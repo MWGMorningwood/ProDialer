@@ -1,3 +1,6 @@
+using System.Net;
+using System.Text.Json;
+using System.Web;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.EntityFrameworkCore;
@@ -5,8 +8,6 @@ using Microsoft.Extensions.Logging;
 using ProDialer.Functions.Data;
 using ProDialer.Shared.DTOs;
 using ProDialer.Shared.Models;
-using System.Net;
-using System.Text.Json;
 
 namespace ProDialer.Functions.Functions;
 
@@ -14,18 +15,11 @@ namespace ProDialer.Functions.Functions;
 /// Azure Functions for managing leads
 /// Provides CRUD operations and lead-specific functionality
 /// </summary>
-public class LeadFunctions
+public class LeadFunctions(ProDialerDbContext dbContext, ILogger<LeadFunctions> logger)
 {
-    private readonly ProDialerDbContext _dbContext;
-    private readonly ILogger<LeadFunctions> _logger;
-    private readonly JsonSerializerOptions _jsonOptions;
-
-    public LeadFunctions(ProDialerDbContext dbContext, ILogger<LeadFunctions> logger)
-    {
-        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-    }
+    private readonly ProDialerDbContext _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
+    private readonly ILogger<LeadFunctions> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly JsonSerializerOptions _jsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     [Function("GetLeads")]
     public async Task<HttpResponseData> GetLeads([HttpTrigger(AuthorizationLevel.Function, "get", Route = "leads")] HttpRequestData req)
@@ -35,7 +29,7 @@ public class LeadFunctions
             _logger.LogInformation("Retrieving leads");
 
             // Parse query parameters
-            var query = System.Web.HttpUtility.ParseQueryString(req.Url.Query);
+            var query = HttpUtility.ParseQueryString(req.Url.Query);
             var listIdParam = query["listId"];
             var page = int.TryParse(query["page"], out var p) ? p : 1;
             var pageSize = int.TryParse(query["pageSize"], out var ps) ? Math.Min(ps, 1000) : 50;

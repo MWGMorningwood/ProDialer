@@ -38,17 +38,17 @@ public class Agent
     /// <summary>
     /// Whether the agent is currently logged into the system
     /// </summary>
-    public bool IsLoggedIn { get; set; } = false;
+    public bool IsLoggedIn { get; set; }
     
     /// <summary>
     /// Whether the agent is currently on a call
     /// </summary>
-    public bool IsOnCall { get; set; } = false;
+    public bool IsOnCall { get; set; }
     
     /// <summary>
     /// Number of active calls the agent is currently handling
     /// </summary>
-    public int ActiveCalls { get; set; } = 0;
+    public int ActiveCalls { get; set; }
     
     /// <summary>
     /// Maximum number of concurrent calls this agent can handle
@@ -93,17 +93,17 @@ public class Agent
     /// <summary>
     /// Total time logged in today (in minutes)
     /// </summary>
-    public int TodayLoggedInMinutes { get; set; } = 0;
+    public int TodayLoggedInMinutes { get; set; }
     
     /// <summary>
     /// Total calls handled today
     /// </summary>
-    public int TodayCallsHandled { get; set; } = 0;
+    public int TodayCallsHandled { get; set; }
     
     /// <summary>
     /// Total talk time today (in minutes)
     /// </summary>
-    public int TodayTalkTimeMinutes { get; set; } = 0;
+    public int TodayTalkTimeMinutes { get; set; }
     
     /// <summary>
     /// Role or department

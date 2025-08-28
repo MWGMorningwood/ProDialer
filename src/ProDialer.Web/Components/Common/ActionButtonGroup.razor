@@ -43,14 +43,14 @@
 @code {
     [Parameter] public bool ShowView { get; set; } = true;
     [Parameter] public bool ShowEdit { get; set; } = true;
-    [Parameter] public bool ShowCall { get; set; } = false;
+    [Parameter] public bool ShowCall { get; set; }
     [Parameter] public bool ShowDelete { get; set; } = true;
-    [Parameter] public bool ShowCustomActions { get; set; } = false;
+    [Parameter] public bool ShowCustomActions { get; set; }
     
-    [Parameter] public bool ViewDisabled { get; set; } = false;
-    [Parameter] public bool EditDisabled { get; set; } = false;
-    [Parameter] public bool CallDisabled { get; set; } = false;
-    [Parameter] public bool DeleteDisabled { get; set; } = false;
+    [Parameter] public bool ViewDisabled { get; set; }
+    [Parameter] public bool EditDisabled { get; set; }
+    [Parameter] public bool CallDisabled { get; set; }
+    [Parameter] public bool DeleteDisabled { get; set; }
     
     [Parameter] public EventCallback OnView { get; set; }
     [Parameter] public EventCallback OnEdit { get; set; }
@@ -60,8 +60,8 @@
     [Parameter] public List<CustomAction>? CustomActions { get; set; }
     
     // Logic to determine if call button should be shown (e.g., not for excluded leads)
-    [Parameter] public bool IsExcluded { get; set; } = false;
-    [Parameter] public bool HasOptedOut { get; set; } = false;
+    [Parameter] public bool IsExcluded { get; set; }
+    [Parameter] public bool HasOptedOut { get; set; }
     
     private bool ShowCallButton => ShowCall && !IsExcluded && !HasOptedOut;
 

@@ -1,6 +1,5 @@
 @page "/lists/create"
 @page "/lists/{ListId:int}/edit"
-@using ProDialer.Shared.DTOs
 @inject HttpClient Http
 @inject NavigationManager Navigation
 
@@ -392,7 +391,7 @@
 
     private CreateListDto listDto = new CreateListDto();
     private string? errorMessage;
-    private bool isSubmitting = false;
+    private bool isSubmitting;
     private string activeTab = "basic";
 
     private bool IsEditMode => ListId.HasValue;

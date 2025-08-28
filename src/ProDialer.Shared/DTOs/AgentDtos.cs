@@ -24,14 +24,14 @@ public class UpdateAgentDto : CreateAgentDto
 {
     public int Id { get; set; }
     public string Status { get; set; } = "LoggedOut";
-    public bool IsLoggedIn { get; set; } = false;
-    public bool IsOnCall { get; set; } = false;
-    public int ActiveCalls { get; set; } = 0;
+    public bool IsLoggedIn { get; set; }
+    public bool IsOnCall { get; set; }
+    public int ActiveCalls { get; set; }
     public DateTime? CurrentSessionStartedAt { get; set; }
     public DateTime? LastLoggedOutAt { get; set; }
-    public int TodayLoggedInMinutes { get; set; } = 0;
-    public int TodayCallsHandled { get; set; } = 0;
-    public int TodayTalkTimeMinutes { get; set; } = 0;
+    public int TodayLoggedInMinutes { get; set; }
+    public int TodayCallsHandled { get; set; }
+    public int TodayTalkTimeMinutes { get; set; }
     public bool IsActive { get; set; } = true;
 }
 
@@ -45,9 +45,9 @@ public class AgentSummaryDto
     public string Email { get; set; } = string.Empty;
     public string? PhoneNumber { get; set; }
     public string Status { get; set; } = "LoggedOut";
-    public bool IsLoggedIn { get; set; } = false;
-    public bool IsOnCall { get; set; } = false;
-    public int ActiveCalls { get; set; } = 0;
+    public bool IsLoggedIn { get; set; }
+    public bool IsOnCall { get; set; }
+    public int ActiveCalls { get; set; }
     public int MaxConcurrentCalls { get; set; } = 1;
     public int SkillLevel { get; set; } = 5;
     public string? QualifiedCampaigns { get; set; }
@@ -59,9 +59,9 @@ public class AgentSummaryDto
     public string? Extension { get; set; }
     public DateTime? CurrentSessionStartedAt { get; set; }
     public DateTime? LastLoggedOutAt { get; set; }
-    public int TodayLoggedInMinutes { get; set; } = 0;
-    public int TodayCallsHandled { get; set; } = 0;
-    public int TodayTalkTimeMinutes { get; set; } = 0;
+    public int TodayLoggedInMinutes { get; set; }
+    public int TodayCallsHandled { get; set; }
+    public int TodayTalkTimeMinutes { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
     

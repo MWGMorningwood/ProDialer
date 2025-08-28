@@ -61,7 +61,7 @@
 
 @code {
     [Parameter] public string Title { get; set; } = string.Empty;
-    [Parameter] public int Count { get; set; } = 0;
+    [Parameter] public int Count { get; set; }
     [Parameter] public string? Subtitle { get; set; }
     [Parameter] public string? Icon { get; set; }
     [Parameter] public int ColumnSize { get; set; } = 3;
@@ -69,7 +69,7 @@
     [Parameter] public string BackgroundClass { get; set; } = "bg-primary";
     [Parameter] public string? CustomColor { get; set; }
     
-    [Parameter] public bool ShowTrend { get; set; } = false;
+    [Parameter] public bool ShowTrend { get; set; }
     [Parameter] public decimal? TrendValue { get; set; }
     [Parameter] public string TrendLabel { get; set; } = "from last period";
     

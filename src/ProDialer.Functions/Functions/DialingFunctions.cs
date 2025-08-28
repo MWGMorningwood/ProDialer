@@ -1,10 +1,10 @@
+using System.Net;
+using System.Text.Json;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.Logging;
 using ProDialer.Functions.Services;
 using ProDialer.Shared.DTOs;
-using System.Net;
-using System.Text.Json;
 
 namespace ProDialer.Functions.Functions;
 
@@ -84,13 +84,13 @@ public class DialingFunctions
             var response = req.CreateResponse(HttpStatusCode.OK);
             await response.WriteAsJsonAsync(new
             {
-                Success = result.Success,
-                CampaignId = result.CampaignId,
-                CampaignName = result.CampaignName,
-                CallsInitiated = result.CallsInitiated,
-                LeadsProcessed = result.LeadsProcessed,
-                ProcessedAt = result.ProcessedAt,
-                ErrorMessage = result.ErrorMessage
+                result.Success,
+                result.CampaignId,
+                result.CampaignName,
+                result.CallsInitiated,
+                result.LeadsProcessed,
+                result.ProcessedAt,
+                result.ErrorMessage
             });
 
             return response;
@@ -133,12 +133,12 @@ public class DialingFunctions
             var response = req.CreateResponse(result.Success ? HttpStatusCode.OK : HttpStatusCode.BadRequest);
             await response.WriteAsJsonAsync(new
             {
-                Success = result.Success,
-                CallId = result.CallId,
+                result.Success,
+                result.CallId,
                 LeadId = leadId,
-                AgentId = callRequest.AgentId,
-                ErrorMessage = result.ErrorMessage,
-                InitiatedAt = result.InitiatedAt
+                callRequest.AgentId,
+                result.ErrorMessage,
+                result.InitiatedAt
             });
 
             return response;
@@ -219,10 +219,10 @@ public class DialingFunctions
             var response = req.CreateResponse(result.Success ? HttpStatusCode.OK : HttpStatusCode.BadRequest);
             await response.WriteAsJsonAsync(new
             {
-                Success = result.Success,
+                result.Success,
                 CallId = callId,
-                TargetPhoneNumber = transferRequest.TargetPhoneNumber,
-                ErrorMessage = result.ErrorMessage,
+                transferRequest.TargetPhoneNumber,
+                result.ErrorMessage,
                 TransferredAt = DateTime.UtcNow
             });
 
@@ -295,10 +295,10 @@ public class DialingFunctions
             var response = req.CreateResponse(result.Success ? HttpStatusCode.OK : HttpStatusCode.BadRequest);
             await response.WriteAsJsonAsync(new
             {
-                Success = result.Success,
+                result.Success,
                 CampaignId = campaignId,
-                Action = controlRequest.Action,
-                Message = result.Message,
+                controlRequest.Action,
+                result.Message,
                 ActionedAt = DateTime.UtcNow
             });
 
@@ -562,7 +562,3 @@ public class CampaignDialingControlDto
 {
     public string Action { get; set; } = string.Empty; // START, STOP, PAUSE, RESUME
 }
-
-/// <summary>
-/// DTO for call events from Azure Communication Services
-/// </summary>

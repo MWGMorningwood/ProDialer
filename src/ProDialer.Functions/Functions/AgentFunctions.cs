@@ -1,3 +1,6 @@
+using System.Net;
+using System.Text.Json;
+using System.Web;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.EntityFrameworkCore;
@@ -6,8 +9,6 @@ using ProDialer.Functions.Data;
 using ProDialer.Functions.Services;
 using ProDialer.Shared.DTOs;
 using ProDialer.Shared.Models;
-using System.Net;
-using System.Text.Json;
 
 namespace ProDialer.Functions.Functions;
 
@@ -41,7 +42,7 @@ public class AgentFunctions
             _logger.LogInformation("Retrieving agents");
 
             // Parse query parameters
-            var query = System.Web.HttpUtility.ParseQueryString(req.Url.Query);
+            var query = HttpUtility.ParseQueryString(req.Url.Query);
             var page = int.TryParse(query["page"], out var p) ? p : 1;
             var pageSize = int.TryParse(query["pageSize"], out var ps) ? Math.Min(ps, 100) : 20;
             var department = query["department"];

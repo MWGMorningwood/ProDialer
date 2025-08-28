@@ -1,6 +1,4 @@
 @page "/agents"
-@using ProDialer.Shared.DTOs
-@using ProDialer.Web.Components.Common
 @inject HttpClient Http
 @inject NavigationManager Navigation
 @inject IJSRuntime JSRuntime
@@ -124,7 +122,7 @@
 </div>
 
 @code {
-    private List<AgentSummaryDto> agents = new();
+    private List<AgentSummaryDto> agents = [];
     private string? errorMessage;
     private string? successMessage;
 
@@ -134,7 +132,7 @@
     // Column definitions for the DataTable
     private List<DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto>> AgentColumns => new()
     {
-        new() { 
+        new DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto> { 
             Title = "Name", 
             Template = agent => @<div class="d-flex align-items-center">
                 <StatusBadge Status="@agent.Status" ShowIndicator="true" />
@@ -147,7 +145,7 @@
                 </div>
             </div>
         },
-        new() {
+        new DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto> {
             Title = "Email",
             Template = agent => @<text>
                 @if (!string.IsNullOrEmpty(agent.Email))
@@ -156,23 +154,23 @@
                 }
             </text>
         },
-        new() {
+        new DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto> {
             Title = "Phone",
             Template = agent => @<text>@(agent.PhoneNumber ?? "N/A")</text>
         },
-        new() {
+        new DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto> {
             Title = "Status",
             Template = agent => @<StatusBadge Status="@agent.Status" />
         },
-        new() {
+        new DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto> {
             Title = "Current Call",
             Template = agent => @<span class="text-muted">None</span>
         },
-        new() {
+        new DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto> {
             Title = "Total Calls",
             PropertyName = "TotalCalls"
         },
-        new() {
+        new DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto> {
             Title = "Last Login",
             Template = agent => @<text>
                 @if (agent.LastLoggedOutAt.HasValue)
@@ -185,7 +183,7 @@
                 }
             </text>
         },
-        new() {
+        new DataTable<AgentSummaryDto>.TableColumn<AgentSummaryDto> {
             Title = "Actions",
             Template = agent => @<ActionButtonGroup 
                 ShowView="true" OnView="@(() => Navigation.NavigateTo($"/agents/{agent.Id}"))"

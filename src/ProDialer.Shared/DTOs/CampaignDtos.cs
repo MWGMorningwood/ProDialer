@@ -22,15 +22,15 @@ public class CreateCampaignDto
     public string? AnsweringMachineExtension { get; set; }
     
     // Agent Selection and Routing
-    public bool AvailableOnlyRatioTally { get; set; } = false;
+    public bool AvailableOnlyRatioTally { get; set; }
     public string AvailableOnlyTallyThreshold { get; set; } = "100";
     public string NextAgentCall { get; set; } = "longest_wait_time";
     
     // Call Handling and Features
-    public bool AlternateNumberDialing { get; set; } = false;
+    public bool AlternateNumberDialing { get; set; }
     public bool ScheduledCallbacks { get; set; } = true;
-    public bool AllowInbound { get; set; } = false;
-    public bool ForceResetHopper { get; set; } = false;
+    public bool AllowInbound { get; set; }
+    public bool ForceResetHopper { get; set; }
     public bool HopperDuplicateCheck { get; set; } = true;
     public string GetCallLaunch { get; set; } = "NONE";
     
@@ -53,7 +53,7 @@ public class CreateCampaignDto
     
     // Lead Processing
     public string LeadOrder { get; set; } = "random";
-    public bool RandomizeLeadOrder { get; set; } = false;
+    public bool RandomizeLeadOrder { get; set; }
     public string? LeadOrderSecondary { get; set; }
     public int HopperLevel { get; set; } = 100;
     
@@ -76,7 +76,7 @@ public class CreateCampaignDto
     public string? WebForm1 { get; set; }
     public string? WebForm2 { get; set; }
     public string? WebForm3 { get; set; }
-    public int WrapupSeconds { get; set; } = 0;
+    public int WrapupSeconds { get; set; }
     public string DialStatuses { get; set; } = "READY,QUEUE";
     public string? LeadFilterId { get; set; }
     public int DropCallTimer { get; set; } = 8;
@@ -84,15 +84,15 @@ public class CreateCampaignDto
     public decimal MaxDropPercentage { get; set; } = 3.0m;
     
     // Campaign Settings
-    public bool IsActive { get; set; } = false;
+    public bool IsActive { get; set; }
     public int Priority { get; set; } = 5;
     public string? LocationRestrictions { get; set; }
-    public bool EnableCallRecording { get; set; } = false;
+    public bool EnableCallRecording { get; set; }
     public string? CustomFields { get; set; }
     
     // Lead Recycling
     public string? RecyclingRules { get; set; }
-    public bool EnableAutoRecycling { get; set; } = false;
+    public bool EnableAutoRecycling { get; set; }
     public int MaxRecycleCount { get; set; } = 3;
 }
 
@@ -120,15 +120,15 @@ public class UpdateCampaignDto
     public string? AnsweringMachineExtension { get; set; }
     
     // Agent Selection and Routing
-    public bool AvailableOnlyRatioTally { get; set; } = false;
+    public bool AvailableOnlyRatioTally { get; set; }
     public string AvailableOnlyTallyThreshold { get; set; } = "100";
     public string NextAgentCall { get; set; } = "longest_wait_time";
     
     // Call Handling and Features
-    public bool AlternateNumberDialing { get; set; } = false;
+    public bool AlternateNumberDialing { get; set; }
     public bool ScheduledCallbacks { get; set; } = true;
-    public bool AllowInbound { get; set; } = false;
-    public bool ForceResetHopper { get; set; } = false;
+    public bool AllowInbound { get; set; }
+    public bool ForceResetHopper { get; set; }
     public bool HopperDuplicateCheck { get; set; } = true;
     public string GetCallLaunch { get; set; } = "NONE";
     
@@ -151,7 +151,7 @@ public class UpdateCampaignDto
     
     // Lead Processing
     public string LeadOrder { get; set; } = "random";
-    public bool RandomizeLeadOrder { get; set; } = false;
+    public bool RandomizeLeadOrder { get; set; }
     public string? LeadOrderSecondary { get; set; }
     public int HopperLevel { get; set; } = 100;
     
@@ -174,7 +174,7 @@ public class UpdateCampaignDto
     public string? WebForm1 { get; set; }
     public string? WebForm2 { get; set; }
     public string? WebForm3 { get; set; }
-    public int WrapupSeconds { get; set; } = 0;
+    public int WrapupSeconds { get; set; }
     public string DialStatuses { get; set; } = "READY,QUEUE";
     public string? LeadFilterId { get; set; }
     public int DropCallTimer { get; set; } = 8;
@@ -182,15 +182,15 @@ public class UpdateCampaignDto
     public decimal MaxDropPercentage { get; set; } = 3.0m;
     
     // Campaign Settings
-    public bool IsActive { get; set; } = false;
+    public bool IsActive { get; set; }
     public int Priority { get; set; } = 5;
     public string? LocationRestrictions { get; set; }
-    public bool EnableCallRecording { get; set; } = false;
+    public bool EnableCallRecording { get; set; }
     public string? CustomFields { get; set; }
     
     // Lead Recycling
     public string? RecyclingRules { get; set; }
-    public bool EnableAutoRecycling { get; set; } = false;
+    public bool EnableAutoRecycling { get; set; }
     public int MaxRecycleCount { get; set; } = 3;
 }
 

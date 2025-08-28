@@ -1,10 +1,8 @@
-using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using ProDialer.Functions.Data;
-using ProDialer.Functions.Services;
-using ProDialer.Shared.Models;
 using ProDialer.Shared.DTOs;
-using System.Text.Json;
+using ProDialer.Shared.Models;
 
 namespace ProDialer.Functions.Services;
 
@@ -12,24 +10,16 @@ namespace ProDialer.Functions.Services;
 /// Core dialing engine responsible for managing outbound call campaigns
 /// Implements VICIdial-style predictive and preview dialing algorithms
 /// </summary>
-public class DialingEngine
+public class DialingEngine(
+    ILogger<DialingEngine> logger,
+    ProDialerDbContext context,
+    CommunicationService communicationService,
+    LeadFilteringService leadFilteringService)
 {
-    private readonly ILogger<DialingEngine> _logger;
-    private readonly ProDialerDbContext _context;
-    private readonly CommunicationService _communicationService;
-    private readonly LeadFilteringService _leadFilteringService;
-
-    public DialingEngine(
-        ILogger<DialingEngine> logger,
-        ProDialerDbContext context,
-        CommunicationService communicationService,
-        LeadFilteringService leadFilteringService)
-    {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _context = context ?? throw new ArgumentNullException(nameof(context));
-        _communicationService = communicationService ?? throw new ArgumentNullException(nameof(communicationService));
-        _leadFilteringService = leadFilteringService ?? throw new ArgumentNullException(nameof(leadFilteringService));
-    }
+    private readonly ILogger<DialingEngine> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ProDialerDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
+    private readonly CommunicationService _communicationService = communicationService ?? throw new ArgumentNullException(nameof(communicationService));
+    private readonly LeadFilteringService _leadFilteringService = leadFilteringService ?? throw new ArgumentNullException(nameof(leadFilteringService));
 
     /// <summary>
     /// Main dialing engine that processes all active campaigns
@@ -79,7 +69,7 @@ public class DialingEngine
         {
             // Get available agents for this campaign
             var availableAgents = await GetAvailableAgentsAsync(campaign.Id);
-            if (!availableAgents.Any())
+            if (availableAgents.Count == 0)
             {
                 _logger.LogInformation("No available agents for campaign {CampaignId}", campaign.Id);
                 return result;
@@ -95,7 +85,7 @@ public class DialingEngine
 
             // Get dialable leads
             var dialableLeads = await GetDialableLeadsAsync(campaign, callsNeeded);
-            if (!dialableLeads.Any())
+            if (dialableLeads.Count == 0)
             {
                 _logger.LogInformation("No dialable leads found for campaign {CampaignId}", campaign.Id);
                 return result;
@@ -146,7 +136,7 @@ public class DialingEngine
     {
         var result = new CampaignDialingResult { CampaignId = campaign.Id, CampaignName = campaign.Name };
 
-        for (int i = 0; i < Math.Min(agents.Count, leads.Count); i++)
+        for (var i = 0; i < Math.Min(agents.Count, leads.Count); i++)
         {
             var agent = agents[i];
             var lead = leads[i];
@@ -183,7 +173,7 @@ public class DialingEngine
         var callsToMake = CalculateCallsNeeded(campaign, agents.Count);
         var leadsToProcess = Math.Min(callsToMake, leads.Count);
 
-        for (int i = 0; i < leadsToProcess; i++)
+        for (var i = 0; i < leadsToProcess; i++)
         {
             var lead = leads[i];
 
@@ -684,8 +674,6 @@ public class DialingEngine
                     campaign.IsActive = true;
                     break;
                 case "STOP":
-                    campaign.IsActive = false;
-                    break;
                 case "PAUSE":
                     campaign.IsActive = false;
                     break;
@@ -939,14 +927,11 @@ public class DialingEngine
             var campaigns = await _context.Campaigns.ToListAsync();
             var stoppedCount = 0;
 
-            foreach (var campaign in campaigns)
+            foreach (var campaign in campaigns.Where(campaign => campaign.IsActive))
             {
-                if (campaign.IsActive)
-                {
-                    campaign.IsActive = false;
-                    campaign.UpdatedAt = DateTime.UtcNow;
-                    stoppedCount++;
-                }
+                campaign.IsActive = false;
+                campaign.UpdatedAt = DateTime.UtcNow;
+                stoppedCount++;
             }
 
             await _context.SaveChangesAsync();
@@ -1210,5 +1195,5 @@ public class ActiveCallDto
     public string AgentUsername { get; set; } = string.Empty;
     public string CallStatus { get; set; } = string.Empty;
     public DateTime CallStartTime { get; set; } = DateTime.UtcNow;
-    public int CallDurationSeconds { get; set; } = 0;
+    public int CallDurationSeconds { get; set; }
 }

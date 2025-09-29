@@ -10,7 +10,7 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Aspire.Azure.AI.OpenAI" Version="9.4.1-preview.1.25408.4" />
-    <PackageReference Include="Aspire.Azure.Storage.Blobs" Version="9.4.1" />
+    <PackageReference Include="Aspire.Azure.Storage.Blobs" Version="9.5.0" />
     <PackageReference Include="Aspire.Azure.Storage.Queues" Version="9.4.1" />
     <PackageReference Include="Aspire.Microsoft.Data.SqlClient" Version="9.4.1" />
     <PackageReference Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" Version="9.4.1" />
